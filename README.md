@@ -12,7 +12,7 @@
 - [x] Code app React (Power Apps) : 4 écrans, bilinguisme, tests Vitest, Playwright et axe-core
 - [x] Flux Power Automate : accusé de réception, rappels quotidiens sans doublon, approbation des prorogations
 - [x] Sauvegarde ALM : solution dépaquetée, données de démo et paramètres de déploiement versionnés
-- [ ] Sécurité : rôles Agent et Gestionnaire, plug-in de validation côté serveur
+- [ ] Sécurité : rôles Agent et Gestionnaire, plug-in de validation côté serveur (reportée dans un futur environnement)
 - [ ] Déploiement reproductible et GitHub Actions
 - [ ] Tests d'accessibilité manuels (lecteur d'écran, contraste)
 - [ ] Documentation finale, vidéo de démo, mode démo en ligne
@@ -25,7 +25,7 @@
 - Journal d'activité horodaté par demande
 - Rappels automatiques aux agent·es par flux planifié quotidien
 - Application bilingue FR/EN (aucun texte codé en dur) et conforme WCAG 2.1 AA
-- Rôles de sécurité à moindre privilège : Agent AIPRP et Gestionnaire AIPRP
+- Séparation des tâches par flux : l'agent demande la prorogation, un gestionnaire l'approuve dans Power Automate (rôles de sécurité Agent et Gestionnaire AIPRP conçus, pas encore créés)
 
 ## Aperçu
 
