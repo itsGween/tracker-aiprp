@@ -16,7 +16,8 @@ de l'historique, plus bas dans ce document.
   dans l'application publiée.
 - [x] **Phase 2** — Flux 3 (approbation des prorogations), améliorations des flux 1 et 2 : terminée
   le 1er novembre, testée et fusionnée dans `main`.
-- [ ] **Phase 3** — Sécurité (rôles Agent AIPRP et Gestionnaire AIPRP).
+- [ ] **Phase 3** — Sécurité (rôles Agent AIPRP et Gestionnaire AIPRP) : **reportée le 12 déc.**
+  dans un futur environnement (voir « Clôture avant la suspension »).
 - [ ] **Phase 4** — ALM (solution dépaquetée, déploiement, GitHub Actions). Le fichier de paramètres
   de déploiement doit fournir les valeurs de `gk_ApprobateurProrogation` et `gk_DestinataireRappels`.
 - [ ] **Phase 5** — Accessibilité (axe-core étendu, tests manuels).
@@ -76,18 +77,23 @@ calendrier de l'étape 5.
   -Importer` n'a encore jamais tourné pour de vrai). Ce test doit être fait tant que l'environnement
   source existe, pour pouvoir comparer.
 - [x] **2 nov.** — Étape 5 : calendrier fixé par Gween (dates de cette liste).
-- [ ] **1er déc.** — Phase 3 (plug-in C#, sécurité de colonne sur `gk_dateecheance`, rôles,
+- [—] **1er déc.** — Phase 3 (plug-in C#, sécurité de colonne sur `gk_dateecheance`, rôles,
   compte `agent.test`, ADR 0005), avec les captures 08 et 17 pendant les tests, 18 et 19 à la fin
-  (méthode dans `docs/captures.md`).
-- [ ] **3 déc.** — Ménage des données nécessaire aux captures, avec l'accord de Gween pour
-  chaque suppression : demande de test A-2026-01022, cartons de rappel en double, courriels en
-  `example.com`, dates rafraîchies. A-2026-01021 est supprimée à la fin des tests de la phase 3,
-  avant de refaire les captures (accord de Gween du 2 nov.).
-- [ ] **5 déc.** — Refaire les captures 01, 02, 03, 03b, 06 et 14 (somme des tuiles = 15).
-- [ ] **8 déc.** — Vidéo commentée (scénario final dans `docs/captures.md`), téléversée sur YouTube
-  en « non répertoriée », original dans OneDrive.
-- [ ] **10 déc.** — Dernier export de la solution et des données, comparaison avec le dépôt, copie
-  des fichiers hors Git dans OneDrive, et vérification que le redéploiement fonctionne.
+  (méthode dans `docs/captures.md`). **Non faite ; reportée le 12 déc.** dans un futur
+  environnement, avec les captures 08 et 17 à 19 (voir « Clôture avant la suspension »).
+- [x] **3 déc. → fait le 12 déc.** — Ménage des données nécessaire aux captures : A-2026-01021,
+  A-2026-01022, leurs 11 activités et l'activité orpheline ACT-01037 archivées puis supprimées
+  (voir « Clôture avant la suspension »). Restent pour plus tard : cartons d'approbation en
+  double, courriels en `example.com`, dates rafraîchies (phase 7).
+- [x] **5 déc. → fait le 12 déc.** — Captures 01, 02, 03, 03b et 06 refaites (somme des tuiles =
+  15) ; la 14 est gardée (historique limité à 28 jours).
+- [x] **8 déc. → fait le 12 déc.** — Vidéo : enregistrée par l'assistant (ffmpeg, fenêtre Chrome
+  seulement), muette et sans sous-titres, 2 min 45, sans GitHub ; script FR et EN dans
+  `docs/video-script.md` et en PDF dans OneDrive. YouTube « non répertoriée » à décider par Gween.
+- [x] **10 déc. → 12 déc.** — Dernier export de la solution et des données, comparaison avec le
+  dépôt, copie des fichiers hors Git dans OneDrive : fait le 12 déc. avant le ménage, puis **export
+  final le 12 déc. au soir** (étape 6 avancée). Vérification du redéploiement impossible :
+  l'environnement d'essai a disparu (le redéploiement reste prouvé par le test du 8 nov.).
 - [ ] **Du 11 au 19 déc.** — Mode démo autonome (ADR 0006) : construit et documenté (commande de
   build, hébergement statique possible), **sans déploiement sur Vercel**. Gween le déploiera
   elle-même.
@@ -104,6 +110,113 @@ Pièges notés pendant les étapes 1 et 2 :
 - Les captures Playwright locales n'ont pas de données (pas d'hôte Power Apps) : les écrans remplis
   se capturent dans l'application publiée.
 
+### Clôture avant la suspension (12 au 14 décembre 2026)
+
+Bilan du 12 déc. : aucune séance entre le 8 nov. et le 12 déc. Les étapes C5 et C6, l'étude de cas,
+la phase 3, le ménage du 3 déc., les captures du 5 déc., la vidéo du 8 déc. et le dernier export du
+10 déc. n'ont pas été faits aux dates prévues. Plan de clôture fixé par Gween le 12 déc. : dernier
+export, fusion, ménage, captures, vidéo, export final et mise à jour des documents avant le 14 déc.
+au soir ; mode démo seulement après.
+
+**Environnement d'essai disparu.** Le 12 déc., `pac admin list` et `pac env list` ne montrent plus
+« Suivi AIPRP - essai » : il n'a pas été prolongé entre le 1er et le 6 déc. et a expiré vers le
+7 déc. La lecture de l'exécution du flux 2 du 9 nov. dans l'essai n'a jamais été faite et est
+perdue. L'état de la licence « PowerApps Trial » (expiration le 6 déc.) n'est pas lisible en ligne
+de commande : Gween le vérifie dans les centres d'administration.
+
+**Phase 3 reportée** (décision de Gween du 12 déc.) : la sécurité (rôles Agent et Gestionnaire
+AIPRP, plug-in C#, sécurité de colonne, compte `agent.test`, ADR 0005) sera faite dans un futur
+environnement. On renonce pour l'instant aux captures 08 et 17 à 19. Dans la vidéo et la
+documentation, la séparation des tâches est présentée comme conçue et testée par les flux, mais
+sans rôles de sécurité.
+
+**1. Dernier export de sécurité (12 déc., avant le ménage)** — `out/export-2026-12-12/`
+
+| Élément | Résultat |
+|---|---|
+| Solution non gérée et gérée | 53 fichiers dépaquetés ; 51 identiques au 8 nov. ; `Other/Solution.xml` et `Other/Customizations.xml` ne diffèrent que par la version de la plateforme Dataverse (9.2.26104 → 9.2.26113, mise à jour Microsoft). Écarts avec `src/solution` : fins de ligne seulement |
+| Données de démo | 15 demandes, 39 activités, identiques octet pour octet à `data/demo/` et à l'export de l'essai du 8 nov. |
+| OneDrive | `export-2026-12-12\` (zip et `donnees\`) et `essai-2026-11-08\` (export de l'essai, journaux d'import et de simulation, empreinte de `power.config.json`), vérifiés par empreinte |
+
+**2. Fusion** : `phase-4/redeploiement` fusionnée dans `main` (`c10319e`) et poussée.
+
+**3. Ménage (12 déc., option B approuvée par Gween)**
+
+- Archive avant suppression : `out/archive-tests-2026-12-12/archive-tests-2026-12-12.json`
+  (46 256 octets) : 2 demandes et 12 activités avec tous leurs champs et leurs valeurs formatées.
+  Toute adresse courriel est remplacée par `masque@example.com` (contrôle : aucune autre adresse).
+  Copie dans `OneDrive\Sauvegardes\SuiviAIPRP\archive-tests-2026-12-12\`, empreinte identique.
+  Ce sont les preuves des tests du flux 1 (A-2026-01022, `ACT-01052` « = no ») et du flux 3
+  (A-2026-01021, rejets et approbation, `ACT-01046` à `ACT-01051`).
+- Supprimées par l'API Web, en visant chaque ligne par son numéro, après contrôle que chacune
+  existait une seule fois : les 11 activités des deux demandes (`ACT-01041` à `ACT-01043`,
+  `ACT-01045` à `ACT-01052`) et l'activité orpheline `ACT-01037` (création du 28 sept., sans
+  demande), puis A-2026-01021 et A-2026-01022. La relation demande-activité est en `RemoveLink` :
+  d'où l'ordre activités d'abord, avec contrôle qu'aucune activité ne restait avant chaque demande.
+- Vérification : **15 demandes, 39 activités, 0 activité sans demande**. Nouvel export
+  (`out/export-2026-12-12/donnees-apres-menage/`) identique octet pour octet à `data/demo/`.
+- Reportés : cartons d'approbation en double (phase 7).
+
+**4. Captures (12 déc.)** — 01, 02, 03, 03b et 06 refaites dans l'application publiée, depuis
+Chrome (extension Claude in Chrome) : somme des tuiles = 15, courriel fictif de A-2026-01003 masqué
+sur l'image, pointeur effacé, pas de barre d'adresse. L'écran ne montrant pas toute la page à
+100 %, l'application a été affichée à 80 % (72 % pour la liste) en réduisant son cadre. La **14**
+est gardée telle quelle : l'historique de Power Automate ne garde que 28 jours, les passages du
+1er nov. n'y sont plus. Power Automate a présenté un sélecteur de compte : non touché, passage par
+la page Flux de Power Apps. README FR et EN corrigés : les rôles de sécurité ne sont plus présentés
+comme existants. Commit `10c3687`. Méthode dans `docs/captures.md`.
+
+**5. Vidéo (12 déc.)** — ffmpeg 9.1 installé avec winget (accord de Gween). Premier essai avec
+gdigrab sur la fenêtre Chrome : image noire. Gween désactive l'accélération matérielle de Chrome ;
+gdigrab reste noir, mais la source **`gfxcapture`** (Windows.Graphics.Capture, ciblée sur la
+fenêtre Chrome, jamais tout l'écran, curseur système masqué) fonctionne : l'assistant enregistre
+lui-même le soir du 12 déc.
+
+- Quatre prises. La première a perdu ses 50 dernières secondes à l'arrêt de ffmpeg (fichier
+  récupéré sur 283 s) et ne montrait pas les pages ouvertes dans un onglet en arrière-plan
+  (gfxcapture filme l'onglet visible) : tables, flux et GitHub refilmés dans l'onglet visible, avec
+  une durée fixe (`-t`) pour une fermeture propre.
+- Demande « Démo vidéo » créée pendant l'enregistrement : A-2026-01023, échéance 2027-01-11 ;
+  le flux 1 s'exécute à 19 h 17 et écrit `ACT-01054` « Envoi de courriel désactivé
+  (variable d'environnement gk_EnvoiCourrielActif = no). ». Archive avant suppression :
+  `out/archive-demo-video-2026-12-12/archive-demo-video-2026-12-12.json` (1 demande, 2 activités,
+  10 287 octets, aucune adresse réelle), copie OneDrive identique.
+- Première version (3 min 30, sous-titres FR incrustés, partie GitHub) livrée, puis modifiée à la
+  demande de Gween : **vidéo finale muette, sans sous-titres et sans GitHub**, 2 min 45
+  (13 segments recadrés dans la page, captures 14, 15 et 16 en zoom lent, fondu final). Le lien
+  d'évitement, coupé par le recadrage dans la première version, est visible de 1:33 à 1:39.
+- Vérification image par image (une image par seconde, 165 images) : aucune adresse courriel réelle
+  (seulement `demo.video@example.com` et `@exemple-fictif.ca`), aucun identifiant, aucune
+  notification, aucun panneau « Références de connexion ». Le nom de la propriétaire du flux 1
+  apparaît sur la page du flux.
+- `docs/video-script.md` réécrit sur le minutage réel : pour chaque partie, minutage, écran, texte à
+  dire en FR et en EN (contenu des anciens sous-titres, enrichi), mention des tests du 1er nov. pour
+  les captures 14 à 16, conclusion orale qui remplace GitHub. PDF de présentation (paysage, FR et EN
+  côte à côte) : `OneDrive\Sauvegardes\SuiviAIPRP\video\suivi-aiprp-demo-script.pdf`.
+- OneDrive `video\` : `suivi-aiprp-demo.mp4` (final) et `suivi-aiprp-demo-script.pdf` ; la première
+  version, sa variante sous-titrée et les `.srt` FR et EN sont rangés dans `anciennes-versions\`.
+
+**6. Clôture (avancée au 12 déc. au soir, à la demande de Gween)**
+
+- Jeton Dataverse : sa validité se lit dans le cache, en UTC (`expiresOn`). Le jeton annoncé
+  « jusqu'à 20 h 40 » expirait en fait à 19 h 40, heure de Montréal (00 h 40 UTC). La suppression
+  lancée vers 19 h 55 a demandé une nouvelle connexion avant tout changement ; arrêtée, puis
+  reprise après la reconnexion de Gween (fenêtre PowerShell séparée), à 20 h 11.
+- Suppression, avec l'accord de Gween : `ACT-01053`, `ACT-01054`, puis A-2026-01023, chacune
+  visée par son identifiant après contrôle des numéros. Vérification : **15 demandes,
+  39 activités, 0 activité sans demande**.
+- Export final dans `out/export-2026-12-12-final/` :
+
+| Élément | Résultat |
+|---|---|
+| Solution non gérée et gérée | 53 fichiers dépaquetés, **tous identiques** à l'export du 12 déc. avant le ménage |
+| Données de démo | 15 demandes, 39 activités, `demandes.json` et `activites.json` **identiques octet pour octet** à `data/demo/` |
+| OneDrive | `export-2026-12-12-final\` (deux zip et `donnees\`), vérifié par empreinte |
+
+- Mise à jour de ce fichier et de `reprise.md`, PDF de reprise daté du 12 déc. régénéré dans
+  OneDrive, fusion de `cloture/avant-suspension` dans `main` et push.
+- Mode démo ensuite, sur un prompt séparé de Gween.
+
 ### Fichiers hors de Git, à garder dans OneDrive
 
 Copiés par Gween dans un dossier privé de son OneDrive le 2 novembre.
@@ -117,6 +230,11 @@ Copiés par Gween dans un dossier privé de son OneDrive le 2 novembre.
 | `app/.power/` | Schémas générés, nécessaires au build (voir le piège de la phase 1) |
 | `docs/audit.md` | Feuille de route de la finalisation, volontairement non commitée |
 | `demo-suivi-aiprp-2026-11-02.gif` (dossier Téléchargements) | Démonstration de secours sans son |
+| `out/export-2026-12-12-final/` (zip et `donnees/`) | Export final du 12 déc. au soir (`export-2026-12-12-final\`) |
+| `out/video/suivi-aiprp-demo.mp4` et `suivi-aiprp-demo-script.pdf` | Vidéo finale et script de présentation (`video\`, anciennes versions dans `video\anciennes-versions\`) |
+| `out/archive-*-2026-12-12/` | Archives JSON des lignes supprimées le 12 déc. (tests et « Démo vidéo ») |
+
+La liste complète, avec les dossiers OneDrive, est dans la section 9 de [`reprise.md`](reprise.md).
 
 ### Routine de fin de phase (depuis le 2 novembre 2026, 7 points depuis le 4 novembre)
 
@@ -199,6 +317,13 @@ Correction des données appliquée par `scripts/Repair-DonneesDemo.ps1` et relue
 | 8 nov. | Référence Mail à l'import | Importer avec la référence Mail vide : le flux 1 reste désactivé dans l'essai. Remplacer Mail par Office 365 Outlook dans le flux 1 en phase 4 ou 7, par le JSON puis par code, testé dans les deux environnements |
 | 8 nov. | Test des flux de C4 | L'exécution planifiée du flux 2, lue dans `flowrun` le lendemain, remplace le test du flux 1 ; plan de C4 approuvé |
 | 8 nov. | Document de reprise | `docs/reprise.md`, mis à jour à la fin de chaque étape (point 4 de la routine), avec un PDF daté dans `OneDrive\Sauvegardes\SuiviAIPRP` |
+| 12 déc. | Plan de clôture | Dernier export, fusion, ménage, captures 01, 02, 03, 03b, 06, 14, vidéo sans son avec sous-titres FR et EN et `docs/video-script.md`, export final et documents avant le 14 déc. au soir ; mode démo après le 15 déc., sur un prompt séparé |
+| 12 déc. | Phase 3 | Reportée dans un futur environnement ; captures 08 et 17 à 19 abandonnées pour l'instant ; séparation des tâches présentée comme conçue et testée par les flux, sans rôles |
+| 12 déc. | Ménage | Option B : archiver puis supprimer A-2026-01021, A-2026-01022, leurs 11 activités et l'orpheline ACT-01037 ; cartons d'approbation en double reportés |
+| 12 déc. | Essai et licence | Gween vérifie elle-même leur état dans les centres d'administration |
+| 12 déc. | Vidéo | Image noire avec gdigrab : plan de repli (Gween enregistre avec Clipchamp), puis remplacé le soir même : l'assistant enregistre avec gfxcapture (fenêtre Chrome seulement) ; captures 14, 15 et 16 en images fixes (tests du 1er nov.) ; demande « Démo vidéo » archivée puis supprimée avec son accord |
+| 12 déc. | Vidéo finale | Sans sous-titres et sans GitHub (2 min 45) ; le texte des sous-titres passe dans le script, révisé par Gween pour ses présentations ; conclusion orale à la place de GitHub ; anciennes versions gardées dans `video\anciennes-versions\` |
+| 12 déc. | Étape 6 avancée | Export final, documents, PDF de reprise et fusion faits le soir du 12 déc. au lieu du 14 |
 
 ### Dates d'expiration et rappels (à vérifier au début de chaque séance)
 

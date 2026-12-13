@@ -12,7 +12,7 @@
 - [x] React code app (Power Apps): 4 screens, bilingualism, Vitest, Playwright and axe-core tests
 - [x] Power Automate flows: acknowledgement, duplicate-free daily reminders, extension approval
 - [x] ALM backup: unpacked solution, demo data and deployment settings under version control
-- [ ] Security: Agent and Manager roles, server-side validation plug-in
+- [ ] Security: Agent and Manager roles, server-side validation plug-in (postponed to a future environment)
 - [ ] Reproducible deployment and GitHub Actions
 - [ ] Manual accessibility testing (screen reader, contrast)
 - [ ] Final documentation, demo video, online demo mode
@@ -25,7 +25,7 @@
 - Timestamped activity log per request
 - Automatic reminders to agents via a daily scheduled flow
 - Fully bilingual FR/EN application (no hardcoded text), WCAG 2.1 AA compliant
-- Least-privilege security roles: ATIP Agent and ATIP Manager
+- Separation of duties through flows: the agent requests the extension, a manager approves it in Power Automate (ATIP Agent and ATIP Manager security roles designed, not yet created)
 
 ## Preview
 

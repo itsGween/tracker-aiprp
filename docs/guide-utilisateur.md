@@ -1,7 +1,8 @@
 # Guide utilisateur
 
 Ce guide présente les quatre écrans de l'application Suivi AIPRP. Toutes les données affichées
-sont fictives.
+sont fictives. Les captures de l'application publiée datent du 12 décembre 2026 ; sur la fiche
+d'une demande, le courriel du demandeur (fictif) est masqué sur l'image.
 
 ## Tableau de bord
 
