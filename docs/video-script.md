@@ -1,255 +1,191 @@
 # Script de la vidéo de démonstration
 
-Vidéo de 3 min 30 environ, enregistrée par Gween le **13 décembre 2026** dans Chrome, avec
-Clipchamp, **sans son**. La voix (français) est enregistrée ensuite dans Clipchamp, par-dessus la
-vidéo. Les sous-titres français sont incrustés dans le MP4 final ; les fichiers `.srt` français et
-anglais sont livrés à part.
+Vidéo **muette et sans sous-titres** de **2 min 45** (1920x1080, 30 images/s), enregistrée le
+**12 décembre 2026**. Le texte ci-dessous se dit à voix haute pendant la projection, en français ou
+en anglais. Une version PDF du script, à garder sous les yeux pendant une présentation, se trouve à
+côté de la vidéo.
 
-Rangement : la vidéo, ses sous-titres et l'original Clipchamp vont dans
-`OneDrive\Sauvegardes\SuiviAIPRP\video\`, **jamais dans le dépôt**. Ce script reste dans le dépôt.
+Rangement, **jamais dans le dépôt** :
 
-Pourquoi Gween enregistre elle-même : l'essai d'enregistrement automatique de la fenêtre Chrome
-(ffmpeg, gdigrab) du 12 déc. a donné une image noire (Chrome affiché par la carte graphique), et
-filmer tout l'écran est exclu.
+| Fichier | Emplacement |
+|---|---|
+| Vidéo finale `suivi-aiprp-demo.mp4` | `OneDrive\Sauvegardes\SuiviAIPRP\video\` |
+| Script en PDF `suivi-aiprp-demo-script.pdf` | `OneDrive\Sauvegardes\SuiviAIPRP\video\` |
+| Première version (3 min 30, avec GitHub et sous-titres FR) et ses fichiers `.srt` FR et EN | `OneDrive\Sauvegardes\SuiviAIPRP\video\anciennes-versions\` |
+
+Ce script reste dans le dépôt.
 
 ## Ce que la vidéo montre, et ce qu'elle ne prétend pas
 
 - Montré en direct : l'application publiée, la création d'une demande, le bilinguisme, le clavier,
-  Dataverse, l'exécution du flux 1 déclenchée par la création, le dépôt GitHub.
+  Dataverse (table et relation), l'exécution du flux 1 déclenchée par la création.
 - Montré en images fixes : les captures 14, 15 et 16 des **tests du 1er novembre** (l'historique de
   Power Automate ne garde que 28 jours ; ces exécutions n'y sont plus).
 - **Pas de rôles de sécurité** : la phase 3 est reportée. La séparation des tâches est présentée
   comme **conçue et testée par les flux** (l'agent demande, l'approbateur désigné décide), sans
   prétendre qu'elle est imposée par des rôles côté serveur.
 - Les dates de démo datent de l'automne : 12 demandes apparaissent en retard, c'est normal.
+- La demande « Démo vidéo » (A-2026-01023) créée pendant l'enregistrement a été archivée puis
+  supprimée : l'environnement est revenu à 15 demandes et 39 activités.
 
-## Avant d'enregistrer (liste de vérification)
+## Script, partie par partie
 
-- [ ] « Ne pas déranger » activé ; Teams, Outlook et toute fenêtre de clavardage fermés.
-- [ ] Chrome : barre de favoris masquée (Ctrl + Maj + B), zoom de l'onglet à **80 %** (Ctrl + -
-      deux fois), un seul onglet utile.
-- [ ] Ouvrir une fois `make.powerautomate.com` et choisir le compte dans le sélecteur, **avant**
-      l'enregistrement : le sélecteur affiche des adresses courriel et ne doit pas apparaître dans
-      la vidéo.
-- [ ] Application publiée ouverte depuis Power Apps > Applications > « Suivi AIPRP (code app -
-      dev) », langue en **français**, bandeau gris « This app is in a Developer environment » fermé
-      (croix à droite).
-- [ ] Données : 15 demandes (somme des tuiles = 15). Ne rien modifier d'autre que la création de
-      la demande « Démo vidéo ».
-- [ ] Les captures `docs/images/14-flux2-historique.png`, `15-flux3-concepteur.png` et
-      `16-flux3-execution.png` sont à portée de main pour Clipchamp.
-- [ ] Faire une répétition complète sans enregistrer, avec la page « Répétition » ci-dessous.
-
-**Jamais à l'écran** : barre d'adresse, adresses courriel (sauf `demo.video@example.com`, fictive),
-panneau **« Références de connexion »** des pages de flux, valeurs des variables d'environnement,
-sélecteur de compte. **Ne jamais cliquer** sur Enregistrer dans un flux, ni sur Activer, Désactiver,
-Supprimer ou Exécuter.
-
-## Réglages de Clipchamp : enregistrer seulement l'onglet Chrome
-
-Les libellés peuvent varier légèrement selon la version de Clipchamp.
-
-**Méthode recommandée : Clipchamp dans Chrome, partage d'un onglet.** Seul le contenu de la page est
-filmé : ni barre d'adresse, ni onglets, ni notifications.
-
-1. Dans Chrome, ouvrir Clipchamp dans un **nouvel onglet** (`app.clipchamp.com`, compte Microsoft
-   personnel ou professionnel), puis **Créer une vidéo**.
-2. Panneau de gauche : **Enregistrer et créer** > **Écran** (pas « Écran et caméra »).
-3. Micro : **aucun micro** (ou micro coupé) — la voix sera ajoutée plus tard.
-4. Cliquer sur le bouton d'enregistrement. Dans la fenêtre de partage de Chrome, choisir l'onglet
-   **« Onglet Chrome »**, sélectionner l'onglet de l'application Suivi AIPRP, **décocher**
-   « Partager aussi le son de l'onglet », puis **Partager**.
-5. Tout le parcours se fait **dans ce même onglet** : on y navigue de l'application vers Power Apps,
-   puis vers GitHub, en tapant les adresses dans la barre d'adresse (elle n'est pas filmée). Ne pas
-   ouvrir de nouvel onglet : il ne serait pas filmé. Si un lien ouvre un nouvel onglet, revenir à
-   l'onglet partagé, ou utiliser le bouton « Partager cet onglet à la place » de Chrome.
-6. À la fin : **Arrêter le partage** (bandeau de Chrome), puis **Enregistrer et modifier** dans
-   Clipchamp. Limite : 30 minutes par enregistrement.
-
-**Repli : application Clipchamp de Windows.** Elle ne propose que « Fenêtre » ou « Écran entier »,
-pas l'onglet. Choisir **Fenêtre** > Google Chrome (jamais « Écran entier »), puis, au montage,
-**Rogner** le haut de l'image pour retirer les onglets et la barre d'adresse, et vérifier chaque
-seconde.
-
-## Montage dans Clipchamp
-
-1. **Couper les temps morts** : placer la tête de lecture, **Scinder** (S), sélectionner le morceau
-   inutile, **Supprimer**. À couper en priorité : attentes de chargement, attente de l'exécution du
-   flux 1, toute image où apparaît le panneau « Références de connexion » ou une adresse courriel.
-2. **Insérer les captures 14, 15 et 16** (après la partie 6, voir le tableau) :
-   - **Importer un média** > choisir les trois PNG dans `docs\images\`.
-   - Placer la tête de lecture à la fin de la partie 6, **Scinder** si besoin, puis glisser
-     `14-flux2-historique.png` sur la piste vidéo à cet endroit, suivie de
-     `15-flux3-concepteur.png` puis `16-flux3-execution.png`.
-   - Durée de chaque image : **14 = 8 s, 15 = 8 s, 16 = 7 s** (sélectionner l'image, puis tirer son
-     bord droit sur la piste, ou saisir la durée dans le panneau de propriétés).
-   - Remplissage : **Ajuster** (l'image entière reste visible, bandes autour). Optionnel : un effet
-     de zoom lent, s'il est proposé dans l'onglet Effets ; sinon, aucun effet.
-3. **Voix** : **Enregistrer et créer** > **Audio**, lire les pitchs ci-dessous en suivant la vidéo
-   (ou enregistrer partie par partie et caler chaque morceau).
-4. **Exporter** en **1080p**, nommer le fichier `suivi-aiprp-demo-2026-12-13.mp4`, le copier dans
-   `OneDrive\Sauvegardes\SuiviAIPRP\video\`, puis donner son chemin à l'assistant.
-5. **Après l'export, l'assistant** : recale les sous-titres sur la durée réelle de chaque partie
-   (ffprobe), produit le MP4 avec les sous-titres français incrustés (ffmpeg, à partir du fichier,
-   sans capture d'écran), et range les `.srt` FR et EN dans le même dossier OneDrive. Il archive
-   puis supprime la demande « Démo vidéo » avec l'accord de Gween (connexion Dataverse à relancer
-   dans une fenêtre PowerShell séparée).
-
-## Script détaillé, partie par partie
-
-Minutage cible du montage final. Les pitchs sont faits pour être lus à voix posée dans la durée.
+Le minutage est celui de la vidéo finale, à la seconde. Le texte est prévu pour être dit à voix
+posée dans la durée de chaque partie ; s'il déborde un peu, mettre la vidéo en pause.
 
 ### Partie 1 — Tableau de bord (0:00 – 0:18)
 
-- **À l'écran** : application, Tableau de bord, en français. Laisser les tuiles et l'encadré « En
-  retard » visibles 3 secondes, sans bouger.
-- **Pitch FR** : Suivi AIPRP est une application Power Platform qui suit les demandes d'accès à
-  l'information d'un bureau fédéral fictif. Le tableau de bord compte les demandes par statut et
-  signale celles dont l'échéance légale de 30 jours est dépassée.
-- **Pitch EN** : ATIP Tracker is a Power Platform app that tracks access-to-information requests for
-  a fictitious federal office. The dashboard counts requests by status and flags those past their
-  30-day legal deadline.
+- **À l'écran** : l'application en français, page Tableau de bord : six tuiles de compteurs par
+  statut et l'encadré rouge « En retard (12) ».
+- **FR** : Voici Suivi AIPRP, une application Power Platform qui suit les demandes d'accès à
+  l'information et de protection des renseignements personnels d'un bureau fédéral fictif. Le
+  tableau de bord compte les demandes par statut, et l'encadré rouge signale celles dont l'échéance
+  légale de 30 jours est dépassée.
+- **EN** : This is ATIP Tracker, a Power Platform app that tracks access-to-information and privacy
+  requests for a fictitious federal office. The dashboard counts requests by status, and the red
+  box flags the ones past their 30-day legal deadline.
 
 ### Partie 2 — Une demande en retard et son journal (0:18 – 0:45)
 
-- **À l'écran** : cliquer sur « A-2026-01003 — Priya Chandra » dans l'encadré « En retard ». La
-  fiche s'ouvre ; descendre lentement jusqu'au **Journal d'activité**. Ne rien enregistrer.
-  Attention : la fiche affiche le courriel fictif de la demandeuse (`exemple-fictif.ca`) ; passer
-  vite dessus, ou couper au montage.
-- **Pitch FR** : Chaque demande a sa fiche : type, classification, réception et échéance calculée.
-  Le journal d'activité garde la trace de chaque action, avec sa date et son heure, et ne se modifie
-  pas. Les dates de démo datent de l'automne, d'où ces retards.
-- **Pitch EN** : Each request has its own record: type, classification, date received and computed
-  deadline. The activity log keeps a timestamped trace of every action and cannot be edited. The
-  demo dates are from the fall, hence the overdue requests.
+- **À l'écran** : 0:20, ouverture de la fiche A-2026-01003 (Priya Chandra, données fictives) ;
+  0:24, défilement jusqu'au Journal d'activité, visible de 0:25 à 0:45.
+- **FR** : J'ouvre une demande en retard. Chaque demande a sa fiche : le type, la classification, la
+  date de réception et l'échéance, calculée automatiquement. En bas, le journal d'activité garde la
+  trace de chaque action, avec sa date et son heure ; il ne se modifie pas après coup. Les données
+  de démonstration datent de l'automne, ce qui explique tous ces retards.
+- **EN** : I open an overdue request. Each request has its own record: type, classification, date
+  received and the deadline, computed automatically. At the bottom, the activity log keeps a
+  timestamped trace of every action; it cannot be edited afterwards. The demo data dates from the
+  fall, which explains all these overdue requests.
 
 ### Partie 3 — Création d'une demande (0:45 – 1:20)
 
-- **À l'écran** : **Nouvelle demande**. Remplir :
-  Type « Accès à l'information » ; Nom « Démo vidéo » ; Courriel `demo.video@example.com` ;
-  Objet « Démonstration du parcours de création » ; Date de réception : laisser la date du jour ;
-  Classification « Non classifié ». **Soumettre**, puis ouvrir la fiche de la nouvelle demande
-  (Liste des demandes > recherche « Démo ») et montrer l'échéance et la première entrée du journal.
-- **Pitch FR** : Je crée une demande. L'application valide les champs obligatoires, attribue le
-  numéro, calcule l'échéance légale à 30 jours et inscrit la première entrée au journal. Toutes les
-  données sont enregistrées dans Microsoft Dataverse.
-- **Pitch EN** : I create a request. The app validates required fields, assigns the number,
-  computes the 30-day legal deadline and writes the first log entry. All data is stored in
-  Microsoft Dataverse.
+- **À l'écran** : 0:45, formulaire « Nouvelle demande AIPRP » ; 0:51 à 0:56, saisie du nom
+  « Démo vidéo », du courriel fictif `demo.video@example.com` et de l'objet ; 1:01, Soumettre ;
+  1:02, message « Demande créée avec succès. » ; 1:03 à 1:20, fiche de la nouvelle demande
+  A-2026-01023, avec son échéance et la première entrée du journal.
+- **FR** : Je crée maintenant une demande. Le formulaire valide les champs obligatoires avant
+  l'envoi. À la soumission, l'application attribue le numéro, ici A-2026-01023, calcule l'échéance
+  légale à 30 jours, soit le 11 janvier, et inscrit la première entrée au journal : « Demande
+  reçue ». Toutes ces données sont enregistrées dans Microsoft Dataverse.
+- **EN** : Now I create a request. The form validates required fields before sending. On submit,
+  the app assigns the number, here A-2026-01023, computes the 30-day legal deadline, January 11,
+  and writes the first log entry: "Request received". All this data is stored in Microsoft
+  Dataverse.
 
 ### Partie 4 — Bilinguisme et clavier (1:20 – 1:40)
 
-- **À l'écran** : **Tableau de bord**, bouton **English** (titre « ATIP Tracker »), puis
-  **Français**. Cliquer dans une zone vide de la page, puis appuyer sur **Tab** : le lien « Aller
-  au contenu principal » apparaît. Appuyer encore sur Tab deux ou trois fois pour montrer le focus.
-- **Pitch FR** : L'interface est entièrement bilingue, sans texte codé en dur. Elle se parcourt au
-  clavier, avec un lien d'évitement, et vise WCAG 2.1 AA : les tests automatisés axe-core ne
-  relèvent aucune violation.
-- **Pitch EN** : The interface is fully bilingual, with no hard-coded text. It is keyboard
-  accessible, with a skip link, and targets WCAG 2.1 AA: automated axe-core tests report zero
+- **À l'écran** : 1:22, bouton English : l'interface passe en anglais (« ATIP Tracker ») ; 1:26,
+  retour en français ; 1:29, le focus clavier est visible sur le bouton ; 1:33 à 1:39, le lien
+  « Aller au contenu principal » apparaît en haut à gauche.
+- **FR** : L'interface est entièrement bilingue : un clic suffit pour passer de l'anglais au
+  français, et aucun texte n'est codé en dur. Elle se parcourt aussi au clavier : le focus reste
+  visible, et un lien d'évitement mène directement au contenu. L'application vise la norme WCAG 2.1
+  AA ; les tests automatisés axe-core ne relèvent aucune violation.
+- **EN** : The interface is fully bilingual: one click switches between English and French, and no
+  text is hard-coded. It can also be used with the keyboard: focus stays visible, and a skip link
+  goes straight to the content. The app targets WCAG 2.1 AA; automated axe-core tests report zero
   violations.
 
 ### Partie 5 — Dataverse : table et relation (1:40 – 2:02)
 
-- **À l'écran** : dans le même onglet, aller sur `make.powerapps.com` (environnement « Environnement
-  de Gween Kangah »), **Tables** > « Demande AIPRP » > **Colonnes** (colonnes `gk_`), puis
-  **Relations** : relation un-à-plusieurs vers « Activite ».
-- **Pitch FR** : Le modèle de données tient en deux tables Dataverse : la demande et son journal
-  d'activité, reliés par une relation un-à-plusieurs. Le tout fait partie d'une solution, Suivi
-  AIPRP, versionnée dans le dépôt.
-- **Pitch EN** : The data model is two Dataverse tables: the request and its activity log, linked by
-  a one-to-many relationship. Everything belongs to one solution, Suivi AIPRP, versioned in the
-  repository.
+- **À l'écran** : Power Apps, table « Demande AIPRP » : 1:40, vue d'ensemble ; 1:46, colonnes
+  personnalisées (préfixe `gk_`) ; 1:53, relations, puis 1:58, la relation un-à-plusieurs
+  « Demande » vers « Activite » sélectionnée.
+- **FR** : Passons dans les coulisses. Le modèle de données tient en deux tables Dataverse : la
+  demande, avec ses colonnes personnalisées, et son journal d'activité. Les deux sont reliées par
+  une relation un-à-plusieurs : une demande, plusieurs activités. Le tout fait partie d'une seule
+  solution, Suivi AIPRP, exportée et versionnée.
+- **EN** : Let's go behind the scenes. The data model is two Dataverse tables: the request, with
+  its custom columns, and its activity log. They are linked by a one-to-many relationship: one
+  request, many activities. Everything belongs to a single solution, Suivi AIPRP, exported and
+  versioned.
 
 ### Partie 6 — Le flux 1 s'est déclenché (2:02 – 2:22)
 
-- **À l'écran** : **Flux** > « Demande reçue - accusé de réception ». La page de détails affiche à
-  droite le panneau « Références de connexion », qui contient une adresse courriel : **descendre
-  tout de suite** jusqu'à « Historique des exécutions » (et couper au montage la seconde où le
-  panneau est visible). Ouvrir l'exécution qui vient d'avoir lieu (elle peut mettre une minute à
-  apparaître : attendre, puis couper l'attente). Montrer la condition et la branche suivie. Quitter
-  par **Précédent**, sans rien enregistrer.
-- **Pitch FR** : La création a déclenché le flux Demande reçue. Une variable d'environnement décide
-  de l'envoi de l'accusé de réception : désactivé dans cet environnement de développement, le flux
-  l'inscrit au journal au lieu d'envoyer un courriel.
-- **Pitch EN** : The new request triggered the Request received flow. An environment variable
-  controls the acknowledgement email: it is turned off in this development environment, so the flow
-  logs it in the activity log instead of sending an email.
+- **À l'écran** : 2:02 à 2:11, page du flux « Demande reçue - accusé de réception », détails et
+  historique des exécutions : une exécution réussie le 12 déc. à 19 h 17 ; 2:12 à 2:21, retour à
+  la fiche A-2026-01023 : le journal porte une deuxième entrée, « Envoi de courriel désactivé
+  (variable d'environnement gk_EnvoiCourrielActif = no). ».
+- **FR** : La création de la demande a déclenché automatiquement le premier flux Power Automate,
+  « Demande reçue », dont on voit ici l'exécution réussie. Une variable d'environnement décide si
+  l'accusé de réception part par courriel. Dans cet environnement de développement, elle est
+  désactivée : le flux l'inscrit donc au journal de la demande au lieu d'envoyer un courriel.
+- **EN** : Creating the request automatically triggered the first Power Automate flow, "Request
+  received"; here is its successful run. An environment variable decides whether the
+  acknowledgement is emailed. In this development environment it is turned off, so the flow writes
+  it to the request's activity log instead of sending an email.
 
-### Partie 7 — Capture 14 : rappel quotidien sans doublon (2:22 – 2:30, image fixe, 8 s)
+### Partie 7 — Capture 14 : rappel quotidien sans doublon (2:22 – 2:30, image fixe)
 
-- **À l'écran** : `14-flux2-historique.png`.
-- **Pitch FR** : Le flux 2 envoie chaque matin un rappel des échéances. Test du 1er novembre : douze
-  rappels au premier passage, aucun au second, grâce à une date de rappel enregistrée.
-- **Pitch EN** : Flow 2 sends a deadline reminder every morning. November 1 test: twelve reminders
-  on the first run, none on the second, thanks to a stored reminder date.
+- **À l'écran** : capture 14, historique des exécutions du flux 2, zoom lent.
+- **FR** : Les trois images qui suivent sont des captures des tests du 1er novembre : l'historique
+  de Power Automate ne garde que 28 jours. Le flux 2 envoie chaque matin un rappel des échéances.
+  Lors du test du 1er novembre, il a envoyé douze rappels au premier passage et aucun au second,
+  grâce à la date de rappel enregistrée sur chaque demande.
+- **EN** : The next three images are screenshots from the November 1 tests: Power Automate only
+  keeps 28 days of run history. Flow 2 sends a deadline reminder every morning. In the November 1
+  test, it sent twelve reminders on the first run and none on the second, thanks to the reminder
+  date stored on each request.
 
-### Partie 8 — Capture 15 : flux 3 dans le concepteur (2:30 – 2:38, image fixe, 8 s)
+### Partie 8 — Capture 15 : flux 3 dans le concepteur (2:30 – 2:38, image fixe)
 
-- **À l'écran** : `15-flux3-concepteur.png`.
-- **Pitch FR** : Le flux 3 gère les prorogations : l'agent demande, et un approbateur désigné par
-  variable d'environnement approuve ou rejette. Un circuit de séparation des tâches, conçu par flux.
-- **Pitch EN** : Flow 3 handles extensions: the agent requests one, and an approver set by an
-  environment variable approves or rejects it. A separation-of-duties process, built with flows.
+- **À l'écran** : capture 15, le flux 3 dans le concepteur (condition et deux branches), zoom lent.
+- **FR** : Toujours tiré des tests du 1er novembre, voici le flux 3, qui gère les prorogations.
+  L'agent demande une prorogation ; un approbateur, désigné par une variable d'environnement,
+  l'approuve ou la rejette. C'est une séparation des tâches conçue et testée par les flux.
+- **EN** : Still from the November 1 tests, this is flow 3, which handles extensions. The agent
+  requests an extension; an approver, set by an environment variable, approves or rejects it. It is
+  a separation of duties designed and tested through flows.
 
-### Partie 9 — Capture 16 : exécution du flux 3 (2:38 – 2:45, image fixe, 7 s)
+### Partie 9 — Capture 16 : exécution du flux 3 (2:38 – 2:45, image fixe, fondu final)
 
-- **À l'écran** : `16-flux3-execution.png`.
-- **Pitch FR** : Test du 1er novembre : rejet, puis approbation. La demande passe à « Prorogée », avec
-  la nouvelle échéance et une entrée au journal.
-- **Pitch EN** : November 1 test: a rejection, then an approval. The request moves to Extended, with
-  the new deadline and a log entry.
+- **À l'écran** : capture 16, une exécution réussie du flux 3, zoom lent puis fondu au noir.
+- **FR** : Et voici une exécution du test du 1er novembre : une demande rejetée, puis une demande
+  approuvée. La demande approuvée passe au statut « Prorogée », avec sa nouvelle échéance et une
+  entrée au journal.
+- **EN** : And here is a run from the November 1 test: one request rejected, then one approved. The
+  approved request moves to Extended, with its new deadline and a log entry.
 
-### Partie 10 — Le dépôt GitHub (2:45 – 3:15)
+### Conclusion orale (après la vidéo, environ 30 secondes)
 
-- **À l'écran** : dans le même onglet, `github.com/itsGween/tracker-aiprp`. Montrer le README
-  (aperçu, diagramme d'architecture), puis les dossiers `src/solution` (solution dépaquetée),
-  `src/flows` (définitions des flux), `scripts` et `docs/adr`.
-- **Pitch FR** : Tout est dans le dépôt : la solution dépaquetée, la définition des trois flux, des
-  scripts PowerShell de déploiement et les décisions d'architecture. Le redéploiement a été testé le
-  8 novembre dans un environnement d'essai : solution importée, données identiques à l'octet près.
-- **Pitch EN** : Everything is in the repository: the unpacked solution, the three flow
-  definitions, PowerShell deployment scripts and architecture decision records. Redeployment was
-  tested on November 8 in a trial environment: solution imported, data identical down to the byte.
+- **À l'écran** : la dernière image (fondu au noir), ou la diapositive de fin de la présentation.
+- **FR** : Pour résumer : une application bilingue et accessible, des données dans Dataverse et
+  trois flux qui automatisent l'accusé de réception, les rappels et l'approbation des prorogations.
+  Le code et la documentation sont publics sur GitHub, dans le dépôt itsGween/tracker-aiprp : on y
+  trouve la solution dépaquetée, la définition des trois flux, les scripts PowerShell de
+  déploiement, les décisions d'architecture et un guide d'utilisation avec captures. Le
+  redéploiement a été testé le 8 novembre dans un environnement d'essai : solution importée,
+  données identiques à l'octet près. Prochaines étapes : les rôles de sécurité Agent et
+  Gestionnaire avec une validation côté serveur, le déploiement automatisé et un mode démo
+  autonome. Merci de votre attention.
+- **EN** : To sum up: a bilingual, accessible app, data in Dataverse, and three flows that automate
+  the acknowledgement, the reminders and extension approvals. The code and documentation are public
+  on GitHub, in the itsGween/tracker-aiprp repository: the unpacked solution, the three flow
+  definitions, PowerShell deployment scripts, architecture decision records and a user guide with
+  screenshots. Redeployment was tested on November 8 in a trial environment: solution imported,
+  data identical down to the byte. Next steps: Agent and Manager security roles with server-side
+  validation, automated deployment and a standalone demo mode. Thank you for your attention.
 
-### Partie 11 — Conclusion (3:15 – 3:30)
+## Conseils pour la présentation
 
-- **À l'écran** : README, section « Feuille de route ».
-- **Pitch FR** : Prochaines étapes : les rôles de sécurité Agent et Gestionnaire, avec une
-  validation côté serveur, le déploiement automatisé et un mode démo autonome. Merci de votre
-  attention.
-- **Pitch EN** : Next steps: Agent and Manager security roles with server-side validation,
-  automated deployment and a standalone demo mode. Thank you for watching.
+- Lancer la vidéo en plein écran, son coupé (elle est muette), et parler par-dessus.
+- Repères utiles : 0:45 (création), 1:40 (coulisses), 2:22 (captures du 1er novembre).
+- Si une partie demande plus de temps à l'oral, mettre en pause : les parties 2, 3 et 6 se
+  terminent sur une image fixe qui supporte bien la pause.
 
-## Répétition : les gestes dans l'ordre (une page)
+## Comment la vidéo a été faite
 
-À garder ouvert à côté pendant l'enregistrement. Entre deux gestes, compter deux secondes.
-
-| # | Geste | Vérifier |
-|---|---|---|
-| 0 | Clipchamp : Enregistrer et créer > Écran, sans micro > Onglet Chrome = l'app, son décoché > Partager | Seul l'onglet est partagé |
-| 1 | Tableau de bord, ne pas bouger 3 s | Somme des tuiles = 15 |
-| 2 | Clic « A-2026-01003 — Priya Chandra » | Passer vite sur le courriel |
-| 3 | Descendre jusqu'au Journal d'activité, 3 s | Rien d'enregistré |
-| 4 | Nouvelle demande | |
-| 5 | Type Accès à l'information · Nom « Démo vidéo » · Courriel `demo.video@example.com` · Objet « Démonstration du parcours de création » · Classification Non classifié | Date du jour préremplie |
-| 6 | Soumettre | « Demande créée avec succès. » |
-| 7 | Liste des demandes > recherche « Démo » > ouvrir la fiche > journal | Échéance = réception + 30 j |
-| 8 | Tableau de bord > English > Français | Titre « ATIP Tracker » |
-| 9 | Clic dans une zone vide > Tab | « Aller au contenu principal » |
-| 10 | Barre d'adresse : `make.powerapps.com` > Tables > Demande AIPRP > Colonnes | Bon environnement |
-| 11 | Relations | Un-à-plusieurs vers Activite |
-| 12 | Flux > Demande reçue - accusé de réception > **descendre aussitôt** | Panneau « Références de connexion » hors de l'image |
-| 13 | Ouvrir la dernière exécution (attendre si besoin) > montrer la condition > Précédent | Jamais Enregistrer |
-| 14 | Barre d'adresse : `github.com/itsGween/tracker-aiprp` > README | |
-| 15 | `src/solution` > retour > `src/flows` > retour > `scripts` > retour > `docs/adr` | |
-| 16 | README > Feuille de route, 3 s | |
-| 17 | Arrêter le partage > Enregistrer et modifier | |
-| 18 | Montage : couper les attentes, insérer 14 (8 s), 15 (8 s), 16 (7 s) après le geste 13 | Aucune adresse courriel réelle |
-| 19 | Voix, export 1080p, copie dans `OneDrive\Sauvegardes\SuiviAIPRP\video\` | Chemin donné à l'assistant |
-
-## Sous-titres
-
-Les fichiers `suivi-aiprp-demo.fr.srt` et `suivi-aiprp-demo.en.srt` reprennent les pitchs ci-dessus,
-sur le minutage cible. Ils sont préparés le 12 déc. dans `OneDrive\Sauvegardes\SuiviAIPRP\video\`
-et recalés sur la vidéo réelle après le montage.
+- Enregistrée par l'assistant le 12 déc. 2026 avec ffmpeg, en capturant **uniquement la fenêtre
+  Chrome** (source `gfxcapture`, Windows.Graphics.Capture, curseur système masqué), accélération
+  matérielle de Chrome désactivée le temps de l'enregistrement. L'essai précédent avec `gdigrab`
+  donnait une image noire. Jamais tout l'écran.
+- Quatre prises, montées en 13 segments recadrés à l'intérieur de la page : ni onglets, ni barre
+  d'adresse, ni bandeau de l'extension, ni panneau « Références de connexion ». Captures 14, 15 et
+  16 insérées avec un zoom lent.
+- Vérifiée image par image (une image par seconde) : aucune adresse courriel réelle (seulement les
+  adresses fictives `demo.video@example.com` et `@exemple-fictif.ca` des données de démo), aucun
+  identifiant, aucune notification. Le nom de la propriétaire du flux 1 apparaît sur la page du
+  flux (partie 6).
+- Limites assumées : le pointeur de l'extension et, sur quelques secondes, une petite étiquette
+  orange d'action de l'extension sont visibles.

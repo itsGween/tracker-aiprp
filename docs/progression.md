@@ -87,9 +87,9 @@ calendrier de l'étape 5.
   double, courriels en `example.com`, dates rafraîchies (phase 7).
 - [x] **5 déc. → fait le 12 déc.** — Captures 01, 02, 03, 03b et 06 refaites (somme des tuiles =
   15) ; la 14 est gardée (historique limité à 28 jours).
-- [ ] **8 déc. → 13 déc.** — Vidéo : enregistrée par Gween avec `docs/video-script.md` (l'essai
-  d'enregistrement automatique a donné une image noire). Original dans OneDrive ; YouTube « non
-  répertoriée » à décider par Gween.
+- [x] **8 déc. → fait le 12 déc.** — Vidéo : enregistrée par l'assistant (ffmpeg, fenêtre Chrome
+  seulement), muette et sans sous-titres, 2 min 45, sans GitHub ; script FR et EN dans
+  `docs/video-script.md` et en PDF dans OneDrive. YouTube « non répertoriée » à décider par Gween.
 - [~] **10 déc. → 12 déc.** — Dernier export de la solution et des données, comparaison avec le
   dépôt, copie des fichiers hors Git dans OneDrive : fait le 12 déc. avant le ménage (export final
   après le ménage prévu le 14 déc.). Vérification du redéploiement impossible : l'environnement
@@ -166,21 +166,35 @@ est gardée telle quelle : l'historique de Power Automate ne garde que 28 jours,
 la page Flux de Power Apps. README FR et EN corrigés : les rôles de sécurité ne sont plus présentés
 comme existants. Commit `10c3687`. Méthode dans `docs/captures.md`.
 
-**5. Vidéo (plan du 12 déc.)** — ffmpeg 9.1 installé avec winget (accord de Gween). Essai de
-10 secondes avec gdigrab sur la fenêtre Chrome : **image entièrement noire** (Chrome rendu par la
-carte graphique). Filmer tout l'écran étant exclu, **Gween enregistre elle-même le 13 déc.** avec
-Clipchamp (partage de l'onglet Chrome seulement), sans son, voix ajoutée ensuite.
+**5. Vidéo (12 déc.)** — ffmpeg 9.1 installé avec winget (accord de Gween). Premier essai avec
+gdigrab sur la fenêtre Chrome : image noire. Gween désactive l'accélération matérielle de Chrome ;
+gdigrab reste noir, mais la source **`gfxcapture`** (Windows.Graphics.Capture, ciblée sur la
+fenêtre Chrome, jamais tout l'écran, curseur système masqué) fonctionne : l'assistant enregistre
+lui-même le soir du 12 déc.
 
-- `docs/video-script.md` : 11 parties sur 3 min 30 (minutage, écran, pitch FR et EN), liste de
-  vérification, réglages de Clipchamp (onglet, repli fenêtre + rognage), insertion des captures 14
-  (8 s), 15 (8 s) et 16 (7 s), page « Répétition » des gestes.
-- Sous-titres `suivi-aiprp-demo.fr.srt` et `.en.srt` (21 chacun) sur le minutage cible, dans
-  `OneDrive\Sauvegardes\SuiviAIPRP\video\` (copie de travail dans `out/video/`).
-- Après l'enregistrement : Gween donne le chemin du MP4 ; l'assistant lui rappelle de relancer la
-  connexion Dataverse (fenêtre PowerShell séparée), recale les `.srt` sur la vidéo réelle (ffprobe),
-  produit le MP4 avec les sous-titres français incrustés (ffmpeg, à partir du fichier), puis
-  montre, archive et supprime, avec l'accord de Gween, la demande « Démo vidéo » et son activité
-  (retour à 15 demandes et 39 activités).
+- Quatre prises. La première a perdu ses 50 dernières secondes à l'arrêt de ffmpeg (fichier
+  récupéré sur 283 s) et ne montrait pas les pages ouvertes dans un onglet en arrière-plan
+  (gfxcapture filme l'onglet visible) : tables, flux et GitHub refilmés dans l'onglet visible, avec
+  une durée fixe (`-t`) pour une fermeture propre.
+- Demande « Démo vidéo » créée pendant l'enregistrement : A-2026-01023, échéance 2027-01-11 ;
+  le flux 1 s'exécute à 19 h 17 et écrit `ACT-01054` « Envoi de courriel désactivé
+  (variable d'environnement gk_EnvoiCourrielActif = no). ». Archive avant suppression :
+  `out/archive-demo-video-2026-12-12/archive-demo-video-2026-12-12.json` (1 demande, 2 activités,
+  10 287 octets, aucune adresse réelle), copie OneDrive identique.
+- Première version (3 min 30, sous-titres FR incrustés, partie GitHub) livrée, puis modifiée à la
+  demande de Gween : **vidéo finale muette, sans sous-titres et sans GitHub**, 2 min 45
+  (13 segments recadrés dans la page, captures 14, 15 et 16 en zoom lent, fondu final). Le lien
+  d'évitement, coupé par le recadrage dans la première version, est visible de 1:33 à 1:39.
+- Vérification image par image (une image par seconde, 165 images) : aucune adresse courriel réelle
+  (seulement `demo.video@example.com` et `@exemple-fictif.ca`), aucun identifiant, aucune
+  notification, aucun panneau « Références de connexion ». Le nom de la propriétaire du flux 1
+  apparaît sur la page du flux.
+- `docs/video-script.md` réécrit sur le minutage réel : pour chaque partie, minutage, écran, texte à
+  dire en FR et en EN (contenu des anciens sous-titres, enrichi), mention des tests du 1er nov. pour
+  les captures 14 à 16, conclusion orale qui remplace GitHub. PDF de présentation (paysage, FR et EN
+  côte à côte) : `OneDrive\Sauvegardes\SuiviAIPRP\video\suivi-aiprp-demo-script.pdf`.
+- OneDrive `video\` : `suivi-aiprp-demo.mp4` (final) et `suivi-aiprp-demo-script.pdf` ; la première
+  version, sa variante sous-titrée et les `.srt` FR et EN sont rangés dans `anciennes-versions\`.
 
 **6. Clôture (14 déc.)** — export final après la suppression de « Démo vidéo », comparé au
 précédent, copie OneDrive, mise à jour de ce fichier et de `reprise.md`, PDF de reprise régénéré,
@@ -285,7 +299,9 @@ Correction des données appliquée par `scripts/Repair-DonneesDemo.ps1` et relue
 | 12 déc. | Phase 3 | Reportée dans un futur environnement ; captures 08 et 17 à 19 abandonnées pour l'instant ; séparation des tâches présentée comme conçue et testée par les flux, sans rôles |
 | 12 déc. | Ménage | Option B : archiver puis supprimer A-2026-01021, A-2026-01022, leurs 11 activités et l'orpheline ACT-01037 ; cartons d'approbation en double reportés |
 | 12 déc. | Essai et licence | Gween vérifie elle-même leur état dans les centres d'administration |
-| 12 déc. | Vidéo | Image noire avec ffmpeg sur la fenêtre Chrome : Gween enregistre le 13 déc. avec Clipchamp (onglet Chrome seulement) et `docs/video-script.md` ; captures 14, 15 et 16 en images fixes (tests du 1er nov.) ; demande « Démo vidéo » créée pendant l'enregistrement, puis archivée et supprimée avec son accord |
+| 12 déc. | Vidéo | Image noire avec gdigrab : plan de repli (Gween enregistre avec Clipchamp), puis remplacé le soir même : l'assistant enregistre avec gfxcapture (fenêtre Chrome seulement) ; captures 14, 15 et 16 en images fixes (tests du 1er nov.) ; demande « Démo vidéo » archivée puis supprimée avec son accord |
+| 12 déc. | Vidéo finale | Sans sous-titres et sans GitHub (2 min 45) ; le texte des sous-titres passe dans le script, révisé par Gween pour ses présentations ; conclusion orale à la place de GitHub ; anciennes versions gardées dans `video\anciennes-versions\` |
+| 12 déc. | Étape 6 avancée | Export final, documents, PDF de reprise et fusion faits le soir du 12 déc. au lieu du 14 |
 
 ### Dates d'expiration et rappels (à vérifier au début de chaque séance)
 
