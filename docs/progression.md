@@ -85,9 +85,11 @@ calendrier de l'étape 5.
   A-2026-01022, leurs 11 activités et l'activité orpheline ACT-01037 archivées puis supprimées
   (voir « Clôture avant la suspension »). Restent pour plus tard : cartons d'approbation en
   double, courriels en `example.com`, dates rafraîchies (phase 7).
-- [ ] **5 déc.** — Refaire les captures 01, 02, 03, 03b, 06 et 14 (somme des tuiles = 15).
-- [ ] **8 déc.** — Vidéo commentée (scénario final dans `docs/captures.md`), téléversée sur YouTube
-  en « non répertoriée », original dans OneDrive.
+- [x] **5 déc. → fait le 12 déc.** — Captures 01, 02, 03, 03b et 06 refaites (somme des tuiles =
+  15) ; la 14 est gardée (historique limité à 28 jours).
+- [ ] **8 déc. → 13 déc.** — Vidéo : enregistrée par Gween avec `docs/video-script.md` (l'essai
+  d'enregistrement automatique a donné une image noire). Original dans OneDrive ; YouTube « non
+  répertoriée » à décider par Gween.
 - [~] **10 déc. → 12 déc.** — Dernier export de la solution et des données, comparaison avec le
   dépôt, copie des fichiers hors Git dans OneDrive : fait le 12 déc. avant le ménage (export final
   après le ménage prévu le 14 déc.). Vérification du redéploiement impossible : l'environnement
@@ -154,6 +156,35 @@ sans rôles de sécurité.
 - Vérification : **15 demandes, 39 activités, 0 activité sans demande**. Nouvel export
   (`out/export-2026-12-12/donnees-apres-menage/`) identique octet pour octet à `data/demo/`.
 - Reportés : cartons d'approbation en double (phase 7).
+
+**4. Captures (12 déc.)** — 01, 02, 03, 03b et 06 refaites dans l'application publiée, depuis
+Chrome (extension Claude in Chrome) : somme des tuiles = 15, courriel fictif de A-2026-01003 masqué
+sur l'image, pointeur effacé, pas de barre d'adresse. L'écran ne montrant pas toute la page à
+100 %, l'application a été affichée à 80 % (72 % pour la liste) en réduisant son cadre. La **14**
+est gardée telle quelle : l'historique de Power Automate ne garde que 28 jours, les passages du
+1er nov. n'y sont plus. Power Automate a présenté un sélecteur de compte : non touché, passage par
+la page Flux de Power Apps. README FR et EN corrigés : les rôles de sécurité ne sont plus présentés
+comme existants. Commit `10c3687`. Méthode dans `docs/captures.md`.
+
+**5. Vidéo (plan du 12 déc.)** — ffmpeg 9.1 installé avec winget (accord de Gween). Essai de
+10 secondes avec gdigrab sur la fenêtre Chrome : **image entièrement noire** (Chrome rendu par la
+carte graphique). Filmer tout l'écran étant exclu, **Gween enregistre elle-même le 13 déc.** avec
+Clipchamp (partage de l'onglet Chrome seulement), sans son, voix ajoutée ensuite.
+
+- `docs/video-script.md` : 11 parties sur 3 min 30 (minutage, écran, pitch FR et EN), liste de
+  vérification, réglages de Clipchamp (onglet, repli fenêtre + rognage), insertion des captures 14
+  (8 s), 15 (8 s) et 16 (7 s), page « Répétition » des gestes.
+- Sous-titres `suivi-aiprp-demo.fr.srt` et `.en.srt` (21 chacun) sur le minutage cible, dans
+  `OneDrive\Sauvegardes\SuiviAIPRP\video\` (copie de travail dans `out/video/`).
+- Après l'enregistrement : Gween donne le chemin du MP4 ; l'assistant lui rappelle de relancer la
+  connexion Dataverse (fenêtre PowerShell séparée), recale les `.srt` sur la vidéo réelle (ffprobe),
+  produit le MP4 avec les sous-titres français incrustés (ffmpeg, à partir du fichier), puis
+  montre, archive et supprime, avec l'accord de Gween, la demande « Démo vidéo » et son activité
+  (retour à 15 demandes et 39 activités).
+
+**6. Clôture (14 déc.)** — export final après la suppression de « Démo vidéo », comparé au
+précédent, copie OneDrive, mise à jour de ce fichier et de `reprise.md`, PDF de reprise régénéré,
+fusion dans `main` et push. Mode démo ensuite, sur un prompt séparé de Gween.
 
 ### Fichiers hors de Git, à garder dans OneDrive
 
@@ -254,6 +285,7 @@ Correction des données appliquée par `scripts/Repair-DonneesDemo.ps1` et relue
 | 12 déc. | Phase 3 | Reportée dans un futur environnement ; captures 08 et 17 à 19 abandonnées pour l'instant ; séparation des tâches présentée comme conçue et testée par les flux, sans rôles |
 | 12 déc. | Ménage | Option B : archiver puis supprimer A-2026-01021, A-2026-01022, leurs 11 activités et l'orpheline ACT-01037 ; cartons d'approbation en double reportés |
 | 12 déc. | Essai et licence | Gween vérifie elle-même leur état dans les centres d'administration |
+| 12 déc. | Vidéo | Image noire avec ffmpeg sur la fenêtre Chrome : Gween enregistre le 13 déc. avec Clipchamp (onglet Chrome seulement) et `docs/video-script.md` ; captures 14, 15 et 16 en images fixes (tests du 1er nov.) ; demande « Démo vidéo » créée pendant l'enregistrement, puis archivée et supprimée avec son accord |
 
 ### Dates d'expiration et rappels (à vérifier au début de chaque séance)
 
