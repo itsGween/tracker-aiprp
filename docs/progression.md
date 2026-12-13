@@ -90,10 +90,10 @@ calendrier de l'étape 5.
 - [x] **8 déc. → fait le 12 déc.** — Vidéo : enregistrée par l'assistant (ffmpeg, fenêtre Chrome
   seulement), muette et sans sous-titres, 2 min 45, sans GitHub ; script FR et EN dans
   `docs/video-script.md` et en PDF dans OneDrive. YouTube « non répertoriée » à décider par Gween.
-- [~] **10 déc. → 12 déc.** — Dernier export de la solution et des données, comparaison avec le
-  dépôt, copie des fichiers hors Git dans OneDrive : fait le 12 déc. avant le ménage (export final
-  après le ménage prévu le 14 déc.). Vérification du redéploiement impossible : l'environnement
-  d'essai a disparu (le redéploiement reste prouvé par le test du 8 nov.).
+- [x] **10 déc. → 12 déc.** — Dernier export de la solution et des données, comparaison avec le
+  dépôt, copie des fichiers hors Git dans OneDrive : fait le 12 déc. avant le ménage, puis **export
+  final le 12 déc. au soir** (étape 6 avancée). Vérification du redéploiement impossible :
+  l'environnement d'essai a disparu (le redéploiement reste prouvé par le test du 8 nov.).
 - [ ] **Du 11 au 19 déc.** — Mode démo autonome (ADR 0006) : construit et documenté (commande de
   build, hébergement statique possible), **sans déploiement sur Vercel**. Gween le déploiera
   elle-même.
@@ -196,9 +196,26 @@ lui-même le soir du 12 déc.
 - OneDrive `video\` : `suivi-aiprp-demo.mp4` (final) et `suivi-aiprp-demo-script.pdf` ; la première
   version, sa variante sous-titrée et les `.srt` FR et EN sont rangés dans `anciennes-versions\`.
 
-**6. Clôture (14 déc.)** — export final après la suppression de « Démo vidéo », comparé au
-précédent, copie OneDrive, mise à jour de ce fichier et de `reprise.md`, PDF de reprise régénéré,
-fusion dans `main` et push. Mode démo ensuite, sur un prompt séparé de Gween.
+**6. Clôture (avancée au 12 déc. au soir, à la demande de Gween)**
+
+- Jeton Dataverse : sa validité se lit dans le cache, en UTC (`expiresOn`). Le jeton annoncé
+  « jusqu'à 20 h 40 » expirait en fait à 19 h 40, heure de Montréal (00 h 40 UTC). La suppression
+  lancée vers 19 h 55 a demandé une nouvelle connexion avant tout changement ; arrêtée, puis
+  reprise après la reconnexion de Gween (fenêtre PowerShell séparée), à 20 h 11.
+- Suppression, avec l'accord de Gween : `ACT-01053`, `ACT-01054`, puis A-2026-01023, chacune
+  visée par son identifiant après contrôle des numéros. Vérification : **15 demandes,
+  39 activités, 0 activité sans demande**.
+- Export final dans `out/export-2026-12-12-final/` :
+
+| Élément | Résultat |
+|---|---|
+| Solution non gérée et gérée | 53 fichiers dépaquetés, **tous identiques** à l'export du 12 déc. avant le ménage |
+| Données de démo | 15 demandes, 39 activités, `demandes.json` et `activites.json` **identiques octet pour octet** à `data/demo/` |
+| OneDrive | `export-2026-12-12-final\` (deux zip et `donnees\`), vérifié par empreinte |
+
+- Mise à jour de ce fichier et de `reprise.md`, PDF de reprise daté du 12 déc. régénéré dans
+  OneDrive, fusion de `cloture/avant-suspension` dans `main` et push.
+- Mode démo ensuite, sur un prompt séparé de Gween.
 
 ### Fichiers hors de Git, à garder dans OneDrive
 
@@ -213,6 +230,11 @@ Copiés par Gween dans un dossier privé de son OneDrive le 2 novembre.
 | `app/.power/` | Schémas générés, nécessaires au build (voir le piège de la phase 1) |
 | `docs/audit.md` | Feuille de route de la finalisation, volontairement non commitée |
 | `demo-suivi-aiprp-2026-11-02.gif` (dossier Téléchargements) | Démonstration de secours sans son |
+| `out/export-2026-12-12-final/` (zip et `donnees/`) | Export final du 12 déc. au soir (`export-2026-12-12-final\`) |
+| `out/video/suivi-aiprp-demo.mp4` et `suivi-aiprp-demo-script.pdf` | Vidéo finale et script de présentation (`video\`, anciennes versions dans `video\anciennes-versions\`) |
+| `out/archive-*-2026-12-12/` | Archives JSON des lignes supprimées le 12 déc. (tests et « Démo vidéo ») |
+
+La liste complète, avec les dossiers OneDrive, est dans la section 9 de [`reprise.md`](reprise.md).
 
 ### Routine de fin de phase (depuis le 2 novembre 2026, 7 points depuis le 4 novembre)
 

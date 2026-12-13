@@ -1,7 +1,7 @@
 # Document de reprise — Suivi AIPRP
 
-> **À jour au 12 décembre 2026 (clôture avant la suspension du 15 déc. : étapes 1 à 4 faites,
-> vidéo enregistrée par Gween le 13 déc.).** Ce document permet de reprendre le projet sans aucun historique de
+> **À jour au 12 décembre 2026 au soir : clôture avant la suspension du 15 déc. terminée (étapes 1
+> à 6), tout fusionné dans `main`.** Ce document permet de reprendre le projet sans aucun historique de
 > conversation. Il est mis à jour à la fin de chaque étape (point 4 de la routine de fin de phase).
 > Le détail complet reste dans [`progression.md`](progression.md).
 
@@ -52,15 +52,15 @@ l'historique plus ancien décrit au bas de `progression.md`.
 | Clôture 2 — Fusion de `phase-4/redeploiement` | ✅ 12 déc. | `c10319e` |
 | Clôture 3 — Ménage (option B) | ✅ 12 déc. : A-2026-01021, A-2026-01022, leurs 11 activités et l'orpheline ACT-01037 archivées (JSON dans `out/archive-tests-2026-12-12/` et OneDrive) puis supprimées ; 15 demandes, 39 activités, export identique à `data/demo/` | `cloture/avant-suspension`, `d1bd5c7` |
 | Clôture 4 — Captures 01, 02, 03, 03b, 06 | ✅ 12 déc. ; la 14 est gardée (historique de 28 jours) ; README corrigé sur les rôles | `10c3687` |
-| Clôture 5 — Vidéo | 🟨 Image noire avec ffmpeg : **Gween enregistre le 13 déc.** avec Clipchamp ; script et sous-titres prêts | `docs/video-script.md` |
-| Clôture 6 — Export final, documents, PDF, fusion | ⬜ 14 déc. | — |
+| Clôture 5 — Vidéo | ✅ 12 déc. : enregistrée par l'assistant (ffmpeg `gfxcapture`, fenêtre Chrome seulement) ; version finale muette, sans sous-titres ni GitHub, 2 min 45 ; script FR et EN sur le minutage réel et PDF de présentation ; « Démo vidéo » (A-2026-01023) archivée puis supprimée | `docs/video-script.md`, `771e58a` |
+| Clôture 6 — Export final, documents, PDF, fusion | ✅ Avancée au 12 déc. au soir : solution identique (53 sur 53), données identiques à `data/demo/` (15 et 39), copie OneDrive vérifiée, PDF de reprise régénéré, fusion dans `main` | `out/export-2026-12-12-final/` |
 
 Séquence d'urgence avant le 15 déc. (acceptée le 1er nov.) :
 
 - [x] Étape 0 — Vérification du type d'environnement (Développeur, non géré).
 - [x] Étape 1 — Sauvegarde : solution, données de démo, paramètres (`e42ec6c`), revérifiée le 2 nov.
-- [ ] Étape 2 — Captures et vidéo : 01 à 07 et 09 à 16 faites, 01, 02, 03, 03b et 06 refaites le
-  12 déc. ; 08 et 17 à 19 abandonnées (phase 3 reportée) ; vidéo enregistrée par Gween le 13 déc.
+- [x] Étape 2 — Captures et vidéo : 01 à 07 et 09 à 16 faites, 01, 02, 03, 03b et 06 refaites le
+  12 déc. ; 08 et 17 à 19 abandonnées (phase 3 reportée) ; vidéo finale faite le 12 déc.
 - [x] Étape 3 — Mode démo évalué (environ 2 jours), accepté pour le 11 au 19 déc.
 - [ ] Étape 4 — Installation et test réel du redéploiement (= étape C).
 - [x] Étape 5 — Calendrier fixé le 2 nov.
@@ -113,6 +113,11 @@ approuve) ; le blocage des statuts reste côté interface jusqu'aux rôles de la
 | 8 nov. | Référence Mail à l'import | Import avec la référence Mail vide (flux 1 désactivé dans l'essai) ; remplacement par Office 365 Outlook en phase 4 ou 7, par le JSON puis par code, testé dans les deux environnements |
 | 8 nov. | Test des flux de C4 | Exécution planifiée du flux 2 (lue dans `flowrun`) à la place du test du flux 1 ; plan de C4 approuvé |
 | 8 nov. | Document de reprise | `docs/reprise.md` créé, mis à jour à la fin de chaque étape, PDF dans OneDrive |
+| 12 déc. | Plan de clôture | Dernier export, fusion, ménage, captures, vidéo, export final et documents ; mode démo après, sur un prompt séparé |
+| 12 déc. | Phase 3 | Reportée dans un futur environnement ; captures 08 et 17 à 19 abandonnées pour l'instant ; séparation des tâches présentée comme conçue et testée par les flux, sans rôles |
+| 12 déc. | Ménage | Option B : archiver puis supprimer A-2026-01021, A-2026-01022, leurs 11 activités et l'orpheline ACT-01037 |
+| 12 déc. | Vidéo finale | Muette, sans sous-titres et sans GitHub (2 min 45) ; texte dans le script, révisé par Gween pour ses présentations ; conclusion orale à la place de GitHub ; anciennes versions gardées |
+| 12 déc. | Étape 6 | Avancée au soir du 12 déc. (export final, documents, PDF, fusion) |
 
 ## 5. Règles à respecter
 
@@ -162,6 +167,8 @@ approuve) ; le blocage des statuts reste côté interface jusqu'aux rôles de la
 | `byte[]` déroulé à la sortie d'une fonction (« Stream was not readable ») | Renvoyer `, [byte[]]...` |
 | `Select-Object -First N` arrête le script en amont | Rediriger la sortie vers un fichier |
 | `pac env fetch` : XML en texte, attribut `top` refusé | `--xmlFile` avec chemin Windows ; retirer `top` |
+| Heure d'expiration du jeton Dataverse mal lue (UTC contre heure de Montréal) | Lire `expiresOn` dans `%TEMP%\aiprp-dataverse-token-*.json` et le convertir en heure locale |
+| ffmpeg `gdigrab` : image noire sur Chrome | Source `gfxcapture` ciblée sur la fenêtre (`hwnd`), accélération matérielle de Chrome désactivée ; elle filme l'onglet visible seulement ; durée fixe `-t` pour fermer le fichier proprement |
 | Variable Booléen : stockage `yes`/`no`, comparaison `true`/`false` | Écrire `"no"` ; comparer avec les littéraux du langage d'expression |
 | Un flux activé ne relit pas une variable modifiée | Désactiver puis réactiver le flux (par code) |
 | `parameters()` deviné à la main échoue | Utiliser le contenu dynamique ou `environmentVariables('schemaname')` |
@@ -204,9 +211,8 @@ l'environnement d'essai n'apparaît plus le 12 déc. Le redéploiement reste pro
 | 15 nov. | Plus de création d'environnement Développeur non géré | Fixe |
 | 14 → 20 nov. | Étude de cas complète FR et EN dans `docs/portfolio-etude-de-cas.md` | **20 nov.** |
 | 9 nov. → 11 déc. | Aucune séance : prolongations, phase 3, ménage, captures, vidéo et dernier export non faits aux dates prévues | — |
-| 12 déc. | Clôture 1 à 4 : dernier export, fusion, ménage (archive puis suppression), captures 01, 02, 03, 03b, 06 ; script et sous-titres de la vidéo | ✅ |
-| 13 déc. | Gween enregistre la vidéo (Clipchamp, onglet Chrome, `docs/video-script.md`) ; l'assistant recale les sous-titres, incruste le français, puis archive et supprime « Démo vidéo » avec son accord | 13 déc. |
-| 14 déc. | Export final, comparaison, copie OneDrive, `progression.md` et `reprise.md`, PDF de reprise, fusion dans `main`, push, résumé | **14 déc. au soir** |
+| 12 déc. | Clôture 1 à 6 : dernier export, fusion, ménage (archive puis suppression), captures 01, 02, 03, 03b, 06, vidéo finale et script, suppression de « Démo vidéo », export final, documents, PDF de reprise, fusion dans `main` | ✅ |
+| 13 et 14 déc. | Marge, plus rien de prévu dans l'environnement source ; Gween peut y revoir l'application jusqu'au 15 déc. (lecture seule) | — |
 | 15 déc. | Suspension de l'environnement source | Fixe |
 | Après le 15 déc. | Mode démo autonome (ADR 0006), construit et documenté, **non déployé**, sur un prompt séparé de Gween | — |
 
@@ -233,8 +239,11 @@ Ne jamais afficher le contenu de ces fichiers.
 | `out/essai/*.json`, `out/essai-*.log`, `out/power.config.source-2026-11-08.sha256` | Export de l'essai du 8 nov. (preuve du redéploiement), journaux, empreinte | ✅ (`essai-2026-11-08`) |
 | `out/export-2026-12-12/` (zip et `donnees/`) | Dernier export de sécurité du 12 déc., avant le ménage | ✅ (`export-2026-12-12`) |
 | `out/archive-tests-2026-12-12/archive-tests-2026-12-12.json` | Archive des 2 demandes et 12 activités de test supprimées le 12 déc. (courriels masqués) | ✅ (`archive-tests-2026-12-12`) |
-| `out/video/suivi-aiprp-demo.fr.srt` et `.en.srt` | Sous-titres de la vidéo (minutage cible, à recaler) | ✅ (`video`) |
-| `suivi-aiprp-demo-2026-12-13.mp4` | Vidéo de Gween, puis version sous-titrée | ⬜ 13 déc. (`video`) |
+| `out/video/suivi-aiprp-demo.mp4` | Vidéo finale, muette, sans sous-titres ni GitHub, 2 min 45 | ✅ (`video`) |
+| `suivi-aiprp-demo-script.pdf` | Script FR et EN en PDF de présentation (source : `docs/video-script.md`) | ✅ (`video`) |
+| `out/video/anciennes-versions/` | Première version (3 min 30, avec GitHub), variante sous-titrée, `.srt` FR et EN | ✅ (`video\anciennes-versions`) |
+| `out/archive-demo-video-2026-12-12/archive-demo-video-2026-12-12.json` | Archive de « Démo vidéo » (A-2026-01023, 2 activités), courriels masqués | ✅ (`archive-demo-video-2026-12-12`) |
+| `out/export-2026-12-12-final/` (zip et `donnees/`) | Export final du 12 déc. au soir, identique au précédent et à `data/demo/` | ✅ (`export-2026-12-12-final`) |
 
 ## 10. Se reconnecter
 
@@ -264,37 +273,29 @@ connexion une fois.
 
 ## 11. Prochaine étape exacte
 
-**État du dépôt (12 déc.)** : `phase-4/redeploiement` fusionnée dans `main` (`c10319e`) ; travail de
-clôture sur la branche `cloture/avant-suspension` (poussée, à fusionner le 14 déc.) ; seul fichier
-non suivi `docs/audit.md` (normal). Environnement source : 15 demandes, 39 activités, identiques à
-`data/demo/`.
+**État du dépôt (12 déc. au soir)** : `cloture/avant-suspension` fusionnée dans `main` et poussée ;
+seul fichier non suivi `docs/audit.md` (normal). Environnement source : 15 demandes, 39 activités,
+identiques à `data/demo/` ; solution identique à `src/solution/` (hors fins de ligne et version de
+la plateforme). Tout ce qu'il faut pour redéployer est dans le dépôt et dans OneDrive.
 
 **En attente de l'action de Gween** :
 
+- [ ] Réactiver l'accélération matérielle de Chrome (désactivée pour l'enregistrement).
 - [ ] Vérifier l'état de l'environnement d'essai et de la licence d'essai dans les centres
   d'administration.
-- [ ] **13 déc.** : enregistrer la vidéo avec `docs/video-script.md` (Clipchamp, onglet Chrome),
-  l'exporter dans `OneDrive\Sauvegardes\SuiviAIPRP\video\` et donner son chemin à l'assistant.
-- [ ] Relancer la connexion Dataverse dans une fenêtre PowerShell séparée
-  (`.\scripts\Connect-Dataverse.ps1`) quand l'assistant le demande.
-- [ ] Approuver la suppression de la demande « Démo vidéo » et de son activité.
+- [ ] Réviser le script `docs/video-script.md` (ou le PDF) pour ses présentations ; décider d'une
+  publication YouTube « non répertoriée ».
+- [ ] Choisir le futur environnement (phase 3, tests du flux 1, redéploiement).
 
 **À faire par l'assistant à la reprise** :
 
 1. Relire `docs/progression.md` (section « Clôture avant la suspension ») et ce document.
-2. Vérifier `git status` et la branche `cloture/avant-suspension`.
-3. Quand Gween donne le chemin de la vidéo : **lui rappeler de relancer la connexion Dataverse**,
-   recaler les `.srt` FR et EN sur la vidéo réelle (ffprobe), produire le MP4 avec les sous-titres
-   français incrustés (ffmpeg, installé le 12 déc. avec winget), ranger le tout dans
-   `OneDrive\Sauvegardes\SuiviAIPRP\video\`.
-4. Montrer la demande « Démo vidéo » et son activité, les archiver (JSON, courriels masqués, copie
-   OneDrive vérifiée par empreinte), puis les supprimer après l'accord de Gween ; vérifier 15
-   demandes et 39 activités.
-5. **14 déc.** : export final (non géré, géré, données), comparaison avec le 12 déc., copie
-   OneDrive, mise à jour de `progression.md` et de ce document, PDF de reprise régénéré, fusion de
-   `cloture/avant-suspension` dans `main`, push, résumé.
-6. Après le 15 déc. : mode démo, seulement sur le prompt séparé de Gween.
-7. Points ouverts : C5 (`installation.md`, `deploy/README.md`, `alm.md`) ; tableau de bord blanc à
+2. Vérifier `git status` sur `main`.
+3. Après le 15 déc. : **mode démo** (ADR 0006), construit et documenté, non déployé, seulement sur
+   le prompt séparé de Gween. Il ne dépend d'aucun environnement.
+4. Dans un futur environnement : redéployer avec `src/solution/`, `data/demo/` et les scripts de
+   l'étape C, puis la phase 3 (rôles, plug-in, captures 08 et 17 à 19).
+5. Points ouverts : C5 (`installation.md`, `deploy/README.md`, `alm.md`) ; tableau de bord blanc à
    la première ouverture ; message de fin de `Import-DonneesDemo.ps1 -Importer` ; remplacement de
    Mail par Office 365 Outlook ; courriels de démo en `example.com` et dates rafraîchies (phase 7).
 
